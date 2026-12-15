@@ -131,10 +131,11 @@
         overflow: hidden;
     }
 
+    /* Pinned to the frame: WebKit can't resolve a percentage height
+       against a height that only comes from aspect-ratio. */
     .portrait picture {
-        display: block;
-        width: 100%;
-        height: 100%;
+        position: absolute;
+        inset: 0;
     }
 
     .portrait img {
