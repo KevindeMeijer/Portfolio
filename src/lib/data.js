@@ -83,53 +83,53 @@ export const craft = [
     title: "UX Design",
     items:
       "User research · Prototyping · Interaction design · Accessibility (WCAG)",
-    color: "#E0312A",
+    color: "var(--red)",
   },
   {
     n: "02",
     title: "Photography",
     items: "Event · Documentary · Editing & retouching in Lightroom Classic",
-    color: "#F7C600",
+    color: "var(--yellow)",
   },
   {
     n: "03",
     title: "Front-end",
     items:
       "HTML · CSS · Svelte · Lightweight code building with a touch of design",
-    color: "#1E4FA3",
+    color: "var(--blue)",
   },
 ];
 
 export const tools = [
-  { name: "Figma", bg: "#E0312A", fg: "#FFFFFF" },
-  { name: "Adobe InDesign", bg: "#1E4FA3", fg: "#FFFFFF" },
-  { name: "Adobe Lightroom", bg: "#F7C600", fg: "#16150F" },
+  { name: "Figma", bg: "var(--red)", fg: "#FFFFFF" },
+  { name: "Adobe InDesign", bg: "var(--blue)", fg: "#FFFFFF" },
+  { name: "Adobe Lightroom", bg: "var(--yellow)", fg: "#16150F" },
   { name: "Adobe Photoshop", bg: "#16150F", fg: "#FFFFFF" },
-  { name: "Adobe XD", bg: "#E0312A", fg: "#FFFFFF" },
-  { name: "HTML & CSS", bg: "#1E4FA3", fg: "#FFFFFF" },
-  { name: "SCSS & SASS", bg: "#F7C600", fg: "#16150F" },
+  { name: "Adobe XD", bg: "var(--red)", fg: "#FFFFFF" },
+  { name: "HTML & CSS", bg: "var(--blue)", fg: "#FFFFFF" },
+  { name: "SCSS & SASS", bg: "var(--yellow)", fg: "#16150F" },
   { name: "Code reviews", bg: "#16150F", fg: "#FFFFFF" },
-  { name: "Design reviews", bg: "#E0312A", fg: "#FFFFFF" },
-  { name: "WCAG 2.X", bg: "#1E4FA3", fg: "#FFFFFF" },
+  { name: "Design reviews", bg: "var(--red)", fg: "#FFFFFF" },
+  { name: "WCAG 2.X", bg: "var(--blue)", fg: "#FFFFFF" },
 ];
 
 // `href` opens the full series; `src` is the cover image (empty = placeholder).
 export const photos = [
   {
     cap: "Nederlands Vestingmuseum",
-    color: "#E0312A",
+    color: "var(--red)",
     href: "/photography/vestingmuseum",
     src: "",
   },
   {
     cap: "Studievereniging Indicium",
-    color: "#1E4FA3",
+    color: "var(--blue)",
     href: "/photography/indicium",
     src: "",
   },
   {
     cap: "Photojournalism minor",
-    color: "#F7C600",
+    color: "var(--yellow)",
     href: "/photography/photojournalism",
     src: "",
   },
