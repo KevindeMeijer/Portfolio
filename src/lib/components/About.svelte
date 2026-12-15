@@ -1,11 +1,53 @@
 <script>
     import { reveal } from "../reveal.js";
+
+    // Easter egg: rest the mouse on the portrait and it turns into a camera
+    // viewfinder showing the settings the photo was actually taken with.
+    const exposure = {
+        camera: "EOS 80D",
+        lens: "EF-S 15–85mm",
+        shutter: "1/100",
+        aperture: "F6.3",
+        iso: "ISO 800",
+        focal: "57mm",
+    };
+
+    const HOLD_MS = 900;
+    const LOCK_MS = 420;
+
+    let viewfinder = $state(false);
+    let locked = $state(false);
+    let holdTimer;
+    let lockTimer;
+
+    function arm(event) {
+        // Hover only: touch has no resting pointer, and a long press there
+        // would fight the browser's own image menu.
+        if (event.pointerType !== "mouse") return;
+        holdTimer = setTimeout(() => {
+            viewfinder = true;
+            lockTimer = setTimeout(() => (locked = true), LOCK_MS);
+        }, HOLD_MS);
+    }
+
+    function disarm() {
+        clearTimeout(holdTimer);
+        clearTimeout(lockTimer);
+        viewfinder = false;
+        locked = false;
+    }
 </script>
 
 <section id="about">
     <div class="wrap">
         <div use:reveal>
-            <div class="portrait">
+            <div
+                class="portrait"
+                class:viewfinder
+                class:locked
+                onpointerenter={arm}
+                onpointerleave={disarm}
+            >
                 <picture>
                     <source srcset="/portrait.avif" type="image/avif" />
                     <img
@@ -17,6 +59,27 @@
                         decoding="async"
                     />
                 </picture>
+                <div class="vf" aria-hidden="true">
+                    <span class="corner tl"></span>
+                    <span class="corner tr"></span>
+                    <span class="corner bl"></span>
+                    <span class="corner br"></span>
+                    <span class="af"></span>
+                    <div class="vf-top">
+                        <span>{exposure.camera}</span>
+                        <span>{exposure.lens}</span>
+                    </div>
+                    <div class="vf-bottom">
+                        <span>{exposure.shutter}</span>
+                        <span>{exposure.aperture}</span>
+                        <span class="meter">
+                            <span class="scale">−2··1··<b>0</b>··1··+2</span>
+                        </span>
+                        <span>{exposure.iso}</span>
+                        <span>{exposure.focal}</span>
+                        <span class="confirm"></span>
+                    </div>
+                </div>
             </div>
         </div>
         <div use:reveal={{ delay: 80 }}>
@@ -80,6 +143,129 @@
         object-fit: cover;
         object-position: 40% 0%;
         display: block;
+    }
+
+    /* ---- Viewfinder easter egg ---- */
+    .portrait {
+        position: relative;
+    }
+
+    .vf {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.25s ease;
+        font-family: "Geist Mono", ui-monospace, monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.06em;
+        color: #ffffff;
+    }
+
+    .viewfinder .vf {
+        opacity: 1;
+    }
+
+    .corner {
+        position: absolute;
+        width: 22px;
+        height: 22px;
+        border: 0 solid rgba(255, 255, 255, 0.92);
+        filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.6));
+    }
+
+    .tl { top: 12%; left: 9%; border-top-width: 2px; border-left-width: 2px; }
+    .tr { top: 12%; right: 9%; border-top-width: 2px; border-right-width: 2px; }
+    .bl { bottom: 17%; left: 9%; border-bottom-width: 2px; border-left-width: 2px; }
+    .br { bottom: 17%; right: 9%; border-bottom-width: 2px; border-right-width: 2px; }
+
+    /* Focus point, on the headset. It "hunts" in, then locks red. */
+    .af {
+        position: absolute;
+        left: 47%;
+        top: 35%;
+        width: 30px;
+        height: 30px;
+        border: 2px solid rgba(255, 255, 255, 0.92);
+        filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.6));
+        transform: translate(-50%, -50%) scale(1.5);
+        transition:
+            transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+            border-color 0.12s ease;
+    }
+
+    .viewfinder .af {
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    .locked .af {
+        border-color: var(--red);
+        animation: af-blink 0.32s steps(2, jump-none) 2;
+    }
+
+    @keyframes af-blink {
+        50% {
+            border-color: transparent;
+        }
+    }
+
+    /* Info bars: a dark band keeps the white text readable on any part
+       of the photo (at least 5.7:1, even over the white shirt). */
+    .vf-top,
+    .vf-bottom {
+        position: absolute;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 7px 12px;
+        background: rgba(10, 10, 8, 0.62);
+        white-space: nowrap;
+    }
+
+    .vf-top {
+        top: 0;
+        justify-content: space-between;
+    }
+
+    .vf-bottom {
+        bottom: 0;
+        justify-content: center;
+    }
+
+    .scale b {
+        font-weight: 400;
+        border-bottom: 2px solid #ffffff;
+    }
+
+    .confirm {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: transparent;
+        transition: background-color 0.12s ease;
+    }
+
+    .locked .confirm {
+        background: #3ddc84;
+    }
+
+    @media (max-width: 420px) {
+        .vf-bottom .meter {
+            display: none;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .vf,
+        .af {
+            transition: none;
+        }
+
+        .locked .af {
+            animation: none;
+        }
     }
 
     .eyebrow {
