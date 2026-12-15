@@ -1,7 +1,7 @@
 <script>
     import { socials } from "../data.js";
     import { reveal } from "../reveal.js";
-    import { link } from "svelte-spa-router";
+    import { backHome } from "../scroll.js";
     import SocialIcon from "./SocialIcon.svelte";
 
     let { focus = false } = $props();
@@ -54,7 +54,7 @@
                 <a class="back-to-top" href="mailto:hello@devmeijer.com"
                     >hello@devmeijer.com</a
                 >
-                <a class="back-to-top" href="/" use:link>← Back to index</a>
+                <a class="back-to-top" href="#/" use:backHome>← Back to index</a>
             {:else}
                 <span>the Netherlands</span>
                 <a href="#top" class="back-to-top">Back to the top ↑</a>

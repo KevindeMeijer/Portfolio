@@ -1,6 +1,6 @@
 <script>
   import { onMount } from 'svelte';
-  import { link } from 'svelte-spa-router';
+  import { backHome } from '../scroll.js';
   import { photos } from '../data.js';
   import Header from '../components/Header.svelte';
   import Footer from '../components/Footer.svelte';
@@ -11,14 +11,14 @@
   const title = $derived(photo?.cap ?? params.slug ?? 'Series');
   const accent = $derived(photo?.color ?? 'var(--red)');
 
-  onMount(() => window.scrollTo(0, 0));
+  onMount(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
 </script>
 
 <Header focus />
 
 <main class="focus">
   <div class="wrap">
-    <a class="back" href="/" use:link>← Back to portfolio</a>
+    <a class="back" href="#/" use:backHome>← Back to portfolio</a>
 
     <div class="eyebrow"><span class="chip" style="background:{accent};"></span>Photo series</div>
     <h1>{title}</h1>

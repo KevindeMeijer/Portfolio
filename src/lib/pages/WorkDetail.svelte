@@ -1,6 +1,6 @@
 <script>
   import { onMount } from 'svelte';
-  import { link } from 'svelte-spa-router';
+  import { backHome } from '../scroll.js';
   import { work } from '../data.js';
   import Header from '../components/Header.svelte';
   import Footer from '../components/Footer.svelte';
@@ -11,14 +11,14 @@
   const entries = $derived(work.filter((w) => w.href === `/work/${params.slug ?? ''}`));
   const title = $derived(entries[0]?.org ?? params.slug ?? 'Work');
 
-  onMount(() => window.scrollTo(0, 0));
+  onMount(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
 </script>
 
 <Header focus />
 
 <main class="focus">
   <div class="wrap">
-    <a class="back" href="/" use:link>← Back to portfolio</a>
+    <a class="back" href="#/" use:backHome>← Back to portfolio</a>
 
     <div class="eyebrow"><span class="chip"></span>Case study</div>
     <h1>{title}</h1>
