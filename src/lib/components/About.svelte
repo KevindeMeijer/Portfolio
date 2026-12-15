@@ -6,7 +6,17 @@
     <div class="wrap">
         <div use:reveal>
             <div class="portrait">
-                <img src="/portrait.jpg" alt="Portrait of Kevin de Meijer" />
+                <picture>
+                    <source srcset="/portrait.avif" type="image/avif" />
+                    <img
+                        src="/portrait.jpg"
+                        alt="Portrait of Kevin de Meijer"
+                        width="1560"
+                        height="1040"
+                        loading="lazy"
+                        decoding="async"
+                    />
+                </picture>
             </div>
         </div>
         <div use:reveal={{ delay: 80 }}>
@@ -56,6 +66,12 @@
         background-color: var(--ph-b);
         border: 5px solid var(--ink);
         overflow: hidden;
+    }
+
+    .portrait picture {
+        display: block;
+        width: 100%;
+        height: 100%;
     }
 
     .portrait img {
