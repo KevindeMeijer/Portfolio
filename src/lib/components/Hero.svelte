@@ -1,16 +1,37 @@
 <script>
     import { reveal } from "../reveal.js";
+
+    // Easter egg: click the red square, then the (white) page, then the blue
+    // square — red, white, blue — and the facts strip turns into the Dutch flag.
+    const FLAG = "red,white,blue";
+    const MAX_GAP_MS = 4000;
+    let clicks = [];
+    let lastClick = 0;
+
+    function onClick(event) {
+        const now = Date.now();
+        if (now - lastClick > MAX_GAP_MS) clicks = [];
+        lastClick = now;
+
+        const colour = event.target.closest("[data-swatch]")?.dataset.swatch ?? "white";
+        clicks = [...clicks, colour].slice(-3);
+        if (clicks.join() === FLAG) {
+            clicks = [];
+            window.dispatchEvent(new CustomEvent("dutchflag"));
+        }
+    }
 </script>
 
-<section class="hero">
+<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
+<section class="hero" onclick={onClick}>
     <div class="wrap">
         <div use:reveal>
             <div class="eyebrow">
                 <span class="swatches">
-                    <span class="swatch" style="background:var(--red);"></span>
-                    <span class="swatch" style="background:var(--yellow);"
+                    <span class="swatch" data-swatch="red" style="background:var(--red);"></span>
+                    <span class="swatch" data-swatch="yellow" style="background:var(--yellow);"
                     ></span>
-                    <span class="swatch" style="background:var(--blue);"></span>
+                    <span class="swatch" data-swatch="blue" style="background:var(--blue);"></span>
                 </span>
                 UX Design&nbsp;·&nbsp;Photography
             </div>
