@@ -96,7 +96,7 @@
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: clamp(16px, 2vw, 28px);
+    gap: var(--gutter);
   }
 
   figure {

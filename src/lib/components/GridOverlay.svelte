@@ -8,7 +8,7 @@
   let width = $state(0);
   let height = $state(0);
 
-  const columns = $derived(width < 640 ? 4 : width < 1024 ? 8 : 12);
+  const columns = $derived(width < 640 ? 4 : width < 1024 ? 6 : 12);
 
   function onKeydown(event) {
     if (event.metaKey || event.ctrlKey || event.altKey) return;
@@ -74,7 +74,7 @@
   .columns {
     display: grid;
     grid-template-columns: repeat(var(--cols), 1fr);
-    gap: clamp(12px, 2vw, 24px);
+    gap: var(--gutter);
     height: 100%;
   }
 

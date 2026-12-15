@@ -16,6 +16,9 @@
   --sel-bg: #191917;
   --sel-fg: #fbfbf9;
 
+  /* Column gap shared by content grids and the Shift+G layout grid. */
+  --gutter: clamp(16px, 2vw, 28px);
+
   --red: #e0312a;
   --yellow: #f7c600;
   --blue: #1e4fa3;
