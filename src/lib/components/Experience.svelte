@@ -93,7 +93,7 @@
 
   .inline-link:hover {
     background-size: 100% 100%;
-    color: var(--page);
+    color: #ffffff;
   }
 
   .closing-line {

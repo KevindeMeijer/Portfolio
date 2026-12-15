@@ -128,7 +128,7 @@
     font-size: 0.7rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--text-faintest);
+    color: var(--text-muted);
   }
 
   /* Corner button — same bottom-up ink fill sweep as the site's links */

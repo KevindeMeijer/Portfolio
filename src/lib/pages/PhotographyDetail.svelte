@@ -108,6 +108,6 @@
     font-size: 0.7rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--text-faintest);
+    color: var(--text-muted);
   }
 </style>

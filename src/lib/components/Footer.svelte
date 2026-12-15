@@ -73,7 +73,7 @@
     footer {
         --fg: #f3f2ec;
         --fg-strong: #ffffff;
-        --dim: #76766f;
+        --dim: #81817a;
         --bg: #16150f;
         --hr: #2c2b23;
         --chip-bg: #f3f2ec;

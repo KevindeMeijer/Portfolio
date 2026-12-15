@@ -13,7 +13,7 @@
     <div class="cards" use:reveal>
       {#each craft as c}
         <div class="card" style="border-top-color:{c.color};">
-          <div class="number" style="color:{c.color};">{c.n}</div>
+          <div class="number"><span class="swatch" style="background:{c.color};" aria-hidden="true"></span>{c.n}</div>
           <h3>{c.title}</h3>
           <p>{c.items}</p>
         </div>
@@ -90,9 +90,20 @@
   }
 
   .number {
+    display: flex;
+    align-items: center;
+    gap: 9px;
     font-family: 'Geist Mono', ui-monospace, monospace;
     font-size: 0.78rem;
     letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+
+  .swatch {
+    width: 9px;
+    height: 9px;
+    display: block;
+    flex: 0 0 auto;
   }
 
   h3 {

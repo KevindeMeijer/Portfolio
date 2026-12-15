@@ -4,7 +4,7 @@ export const facts = [
     v: "The Netherlands 🇳🇱",
     bg: "#FBFBF9",
     fg: "#16150F",
-    sub: "#A6A59D",
+    sub: "#5C5B55",
   },
   {
     k: "Discipline",
@@ -18,14 +18,14 @@ export const facts = [
     v: "Exploring motion & prototyping",
     bg: "var(--yellow)",
     fg: "#16150F",
-    sub: "rgba(22,21,15,0.6)",
+    sub: "rgba(22,21,15,0.75)",
   },
   {
     k: "Off the clock",
     v: "007 First Light 🎮",
     bg: "var(--red)",
     fg: "#FFFFFF",
-    sub: "rgba(255,255,255,0.78)",
+    sub: "#FFFFFF",
   },
 ];
 
