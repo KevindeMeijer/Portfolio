@@ -175,6 +175,12 @@ export const education = [
 
 export const certs = [
   {
+    period: "2026",
+    title: "Stakeholder Management Masterclass",
+    org: "UX Academy Nederland",
+    note: "Mapping stakeholders and negotiating on interests, not positions, on a case study. Practising difficult conversations with a training actor, and using AI to prepare.",
+  },
+  {
     period: "2025",
     title: "UX Prototyping",
     org: "UX Academy Nederland",
