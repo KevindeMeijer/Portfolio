@@ -44,9 +44,12 @@
     padding: 0 clamp(20px, 5vw, 72px);
   }
 
+  /* Each cell starts at the width of its own content and grows to fill the
+     row. When a row runs out of room, cells wrap to the next row and grow
+     to fill that one too, on every screen size. */
   .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 4px;
     background: var(--ink);
     border: 4px solid var(--ink);
@@ -102,6 +105,14 @@
     .band {
       animation: none;
     }
+  }
+
+  /* :global so the rotating cell, a separate component, follows suit.
+     max-width keeps a cell that's wider than the screen on it: its text
+     wraps instead. */
+  .grid > :global(*) {
+    flex: 1 1 auto;
+    max-width: 100%;
   }
 
   .cell {

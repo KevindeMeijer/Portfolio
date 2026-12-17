@@ -112,7 +112,6 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    width: 100%;
     padding: 24px 24px 26px;
     border: 0;
     font: inherit;
