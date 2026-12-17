@@ -29,7 +29,7 @@ export const facts = [
     v: [
       { k: "Defending the top 10", v: "007 First Light 🎮" },
       { k: "Behind what camera?", v: "Sony A7RV 📷" },
-      { k: "Check out my photos for", v: "Vestingmuseum 🏰" },
+      { k: "Photographed", v: "Vestingmuseum 🏰" },
       { k: "Currently listening", v: "Sombr - 12 to 12 💿" },
       { k: "Watching", v: "Every season of Taskmaster 🦆" },
       { k: "Recently into", v: "Making my own pizza's 🍕" },
