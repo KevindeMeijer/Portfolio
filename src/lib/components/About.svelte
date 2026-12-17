@@ -102,7 +102,12 @@
                 </p>
                 <p>
                     Away from screens I shoot event and documentary photography,
-                    including for the Dutch Fortress Museum.
+                    including for the <a
+                        class="inline-link"
+                        href="https://vestingmuseum.nl/"
+                        target="_blank"
+                        rel="noopener noreferrer">Dutch Fortress Museum</a
+                    >.
                 </p>
             </div>
         </div>
@@ -311,5 +316,23 @@
 
     .copy p {
         margin: 0;
+    }
+
+    .inline-link {
+        color: inherit;
+        text-decoration: none;
+        background-image: linear-gradient(var(--blue), var(--blue));
+        background-repeat: no-repeat;
+        background-position: 0 100%;
+        background-size: 100% 1.5px;
+        padding: 2px 3px;
+        transition:
+            background-size 0.35s ease,
+            color 0.35s ease;
+    }
+
+    .inline-link:hover {
+        background-size: 100% 100%;
+        color: #ffffff;
     }
 </style>
