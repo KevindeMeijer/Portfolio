@@ -1,6 +1,7 @@
 <script>
   import { facts } from '../data.js';
   import { reveal } from '../reveal.js';
+  import RotatingFact from './RotatingFact.svelte';
 
   // Shown briefly when the hero's red, white, blue easter egg is triggered.
   let flag = $state(false);
@@ -12,10 +13,14 @@
   <div class="wrap">
     <div class="grid" use:reveal={{ delay: 50 }}>
       {#each facts as f}
-        <div class="cell" style="background:{f.bg};">
-          <div class="key" style="color:{f.sub};">{f.k}</div>
-          <div class="value" style="color:{f.fg};">{f.v}</div>
-        </div>
+        {#if Array.isArray(f.v)}
+          <RotatingFact fact={f} />
+        {:else}
+          <div class="cell" style="background:{f.bg};">
+            <div class="key" style="color:{f.sub};">{f.k}</div>
+            <div class="value" style="color:{f.fg};">{f.v}</div>
+          </div>
+        {/if}
       {/each}
       {#if flag}
         <div class="flag" aria-hidden="true" onanimationend={(e) => e.target === e.currentTarget && (flag = false)}>
