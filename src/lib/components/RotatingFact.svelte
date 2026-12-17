@@ -5,7 +5,15 @@
   // bottom is the timer: when its fill reaches the end, the next item rises
   // in. Hovering or keyboard focus pauses it, clicking skips ahead, and it
   // waits while the strip is off screen or the tab is in the background.
+  // An item is a plain string, shown under the cell's own label, or
+  // { k, v } to give that item a label of its own.
   let { fact } = $props();
+
+  let items = $derived(
+    fact.v.map((item) =>
+      typeof item === 'string' ? { k: fact.k, v: item } : { k: item.k ?? fact.k, v: item.v }
+    )
+  );
 
   const INTERVAL_MS = 4500;
 
@@ -23,7 +31,7 @@
   const pad = (n) => String(n).padStart(2, '0');
 
   function next() {
-    index = (index + 1) % fact.v.length;
+    index = (index + 1) % items.length;
   }
 
   // Old value lifts out of the top while the new one rises from below, a beat
@@ -67,18 +75,27 @@
   onblur={() => (focused = false)}
 >
   <span class="key" style="color:{fact.sub};">
-    <span>{fact.k}</span>
-    <span class="count">{pad(index + 1)} / {pad(fact.v.length)}</span>
+    <!-- Keyed on the text, not the index: items that share a label leave it
+         standing still. -->
+    <span class="labels">
+      {#each items as item}
+        <span class="label sizer" aria-hidden="true">{item.k}</span>
+      {/each}
+      {#key items[index].k}
+        <span class="label" in:rise out:lift>{items[index].k}</span>
+      {/key}
+    </span>
+    <span class="count">{pad(index + 1)} / {pad(items.length)}</span>
   </span>
 
   <span class="values" style="color:{fact.fg};">
     <!-- Every item sits invisibly in the same spot, so the cell is always as
          tall as the longest one and the strip never jumps. -->
-    {#each fact.v as item}
-      <span class="value sizer" aria-hidden="true">{item}</span>
+    {#each items as item}
+      <span class="value sizer" aria-hidden="true">{item.v}</span>
     {/each}
     {#key index}
-      <span class="value" in:rise out:lift>{fact.v[index]}</span>
+      <span class="value" in:rise out:lift>{items[index].v}</span>
     {/key}
   </span>
 
@@ -124,7 +141,17 @@
     text-transform: uppercase;
   }
 
+  .labels {
+    display: grid;
+    overflow: hidden;
+  }
+
+  .label {
+    grid-area: 1 / 1;
+  }
+
   .count {
+    flex-shrink: 0;
     font-variant-numeric: tabular-nums;
     opacity: 0.72;
   }

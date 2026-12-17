@@ -22,12 +22,14 @@ export const facts = [
   },
   {
     k: "Off the clock",
-    // A list rotates; a single string stays put. Keep each one short (about
-    // 22 characters): the strip grows to fit the longest.
+    // A list rotates; a single string stays put. A list item can be a plain
+    // string, shown under "Off the clock", or { k, v } with its own label.
+    // Keep values to about 22 characters and labels to about 16: the strip
+    // grows to fit the longest.
     v: [
-      "007 First Light 🎮",
-      "Event photography 📷",
-      "Vestingmuseum shoots 🏰",
+      { k: "Now playing", v: "007 First Light 🎮" },
+      { k: "Behind the camera", v: "Event photography 📷" },
+      { k: "Favourite shoot", v: "Vestingmuseum 🏰" },
     ],
     bg: "var(--red)",
     fg: "#FFFFFF",
