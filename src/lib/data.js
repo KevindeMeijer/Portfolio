@@ -27,9 +27,12 @@ export const facts = [
     // Keep values to about 22 characters and labels to about 16: the strip
     // grows to fit the longest.
     v: [
-      { k: "Now playing", v: "007 First Light 🎮" },
-      { k: "Behind the camera", v: "Event photography 📷" },
-      { k: "Favourite shoot", v: "Vestingmuseum 🏰" },
+      { k: "Defending the top 10", v: "007 First Light 🎮" },
+      { k: "Behind what camera?", v: "Sony A7RV 📷" },
+      { k: "Check out my photos for", v: "Vestingmuseum 🏰" },
+      { k: "Currently listening", v: "Sombr - 12 to 12 💿" },
+      { k: "Watching", v: "Every season of Taskmaster 🦆" },
+      { k: "Recently into", v: "Making my own pizza's 🍕" },
     ],
     bg: "var(--red)",
     fg: "#FFFFFF",
