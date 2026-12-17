@@ -28,8 +28,6 @@
   let tabHidden = $state(document.hidden);
   let paused = $derived(hovering || focused || offscreen || tabHidden);
 
-  const pad = (n) => String(n).padStart(2, '0');
-
   function next() {
     index = (index + 1) % items.length;
   }
@@ -74,18 +72,15 @@
   onfocus={(e) => (focused = e.currentTarget.matches(':focus-visible'))}
   onblur={() => (focused = false)}
 >
+  <!-- Keyed on the text, not the index: items that share a label leave it
+       standing still. -->
   <span class="key" style="color:{fact.sub};">
-    <!-- Keyed on the text, not the index: items that share a label leave it
-         standing still. -->
-    <span class="labels">
-      {#each items as item}
-        <span class="label sizer" aria-hidden="true">{item.k}</span>
-      {/each}
-      {#key items[index].k}
-        <span class="label" in:rise out:lift>{items[index].k}</span>
-      {/key}
-    </span>
-    <span class="count">{pad(index + 1)} / {pad(items.length)}</span>
+    {#each items as item}
+      <span class="label sizer" aria-hidden="true">{item.k}</span>
+    {/each}
+    {#key items[index].k}
+      <span class="label" in:rise out:lift>{items[index].k}</span>
+    {/key}
   </span>
 
   <span class="values" style="color:{fact.fg};">
@@ -118,7 +113,6 @@
     flex-direction: column;
     justify-content: flex-start;
     width: 100%;
-    container-type: inline-size;
     padding: 24px 24px 26px;
     border: 0;
     font: inherit;
@@ -132,36 +126,16 @@
   }
 
   .key {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
+    display: grid;
+    overflow: hidden;
     font-family: 'Geist Mono', ui-monospace, monospace;
     font-size: 0.68rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
   }
 
-  .labels {
-    display: grid;
-    overflow: hidden;
-  }
-
   .label {
     grid-area: 1 / 1;
-  }
-
-  .count {
-    flex-shrink: 0;
-    font-variant-numeric: tabular-nums;
-    opacity: 0.72;
-  }
-
-  /* No room for the counter beside the label: drop it rather than let the
-     label wrap and push this cell's text out of line with the others. */
-  @container (max-width: 190px) {
-    .count {
-      display: none;
-    }
   }
 
   .values {
