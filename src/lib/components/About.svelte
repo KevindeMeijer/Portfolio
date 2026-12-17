@@ -45,6 +45,7 @@
                 class="portrait"
                 class:viewfinder
                 class:locked
+                role="presentation"
                 onpointerenter={arm}
                 onpointerleave={disarm}
             >
