@@ -7,7 +7,8 @@
     { bg: 'var(--red)', fg: '#FFFFFF' },
     { bg: 'var(--blue)', fg: '#FFFFFF' },
     { bg: 'var(--yellow)', fg: '#16150F' },
-    { bg: '#16150F', fg: '#FFFFFF' },
+    // Black in light mode, off-white in dark mode.
+    { bg: 'var(--ink)', fg: 'var(--page)' },
   ];
 </script>
 
