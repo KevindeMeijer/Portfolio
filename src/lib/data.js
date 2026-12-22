@@ -32,7 +32,7 @@ export const facts = [
       { k: "Photographing for", v: "Vestingmuseum 🏰" },
       { k: "Currently listening to", v: "Sombr - 12 to 12 💿" },
       { k: "Best Taskmaster task", v: "Series 12 Grand finale 🦆" },
-      { k: "Recently into", v: "Making my own pizza's 🍕" },
+      { k: "Recently into", v: "Making my own pizzas 🍕" },
       { k: "Learning", v: "Chess openings ♟️" },
     ],
     bg: "var(--red)",
