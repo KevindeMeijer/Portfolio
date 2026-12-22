@@ -117,17 +117,18 @@ export const craft = [
   },
 ];
 
+// Chip colours are handed out in order by Craft.svelte.
 export const tools = [
-  { name: "Figma", bg: "var(--red)", fg: "#FFFFFF" },
-  { name: "Adobe InDesign", bg: "var(--blue)", fg: "#FFFFFF" },
-  { name: "Adobe Lightroom", bg: "var(--yellow)", fg: "#16150F" },
-  { name: "Adobe Photoshop", bg: "#16150F", fg: "#FFFFFF" },
-  { name: "Adobe XD", bg: "var(--red)", fg: "#FFFFFF" },
-  { name: "HTML & CSS", bg: "var(--blue)", fg: "#FFFFFF" },
-  { name: "SCSS & SASS", bg: "var(--yellow)", fg: "#16150F" },
-  { name: "Code reviews", bg: "#16150F", fg: "#FFFFFF" },
-  { name: "Design reviews", bg: "var(--red)", fg: "#FFFFFF" },
-  { name: "WCAG 2.X", bg: "var(--blue)", fg: "#FFFFFF" },
+  "Figma",
+  "Adobe InDesign",
+  "Adobe Lightroom",
+  "Adobe Photoshop",
+  "Adobe XD",
+  "HTML & CSS",
+  "SCSS & SASS",
+  "Code reviews",
+  "Design reviews",
+  "WCAG 2.X",
 ];
 
 // `href` opens the full series; `src` is the cover image (empty = placeholder).

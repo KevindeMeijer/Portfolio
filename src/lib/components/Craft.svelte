@@ -1,6 +1,14 @@
 <script>
   import { craft, tools } from '../data.js';
   import { reveal } from '../reveal.js';
+
+  // Hover colours for the tool chips, repeated in this order down the list.
+  const chipColors = [
+    { bg: 'var(--red)', fg: '#FFFFFF' },
+    { bg: 'var(--blue)', fg: '#FFFFFF' },
+    { bg: 'var(--yellow)', fg: '#16150F' },
+    { bg: '#16150F', fg: '#FFFFFF' },
+  ];
 </script>
 
 <section id="craft">
@@ -23,8 +31,9 @@
     <div class="tools-row" use:reveal={{ delay: 60 }}>
       <div class="tools-label">Tools</div>
       <div class="chips">
-        {#each tools as t}
-          <span class="chip" style="--chip-bg:{t.bg}; --chip-fg:{t.fg};">{t.name}</span>
+        {#each tools as tool, i}
+          {@const color = chipColors[i % chipColors.length]}
+          <span class="chip" style="--chip-bg:{color.bg}; --chip-fg:{color.fg};">{tool}</span>
         {/each}
       </div>
     </div>
