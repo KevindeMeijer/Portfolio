@@ -42,6 +42,7 @@ export const facts = [
 ];
 
 // `href` points at the focus/case-study page for that org (client-side route).
+// `logos` are keys from CompanyLogos.svelte; leave it out when there is none.
 export const work = [
   {
     href: "/work/centraal-beheer",
@@ -50,6 +51,7 @@ export const work = [
     meta: "Apeldoorn, NL · Hybrid",
     role: "UX Designer",
     org: "Centraal Beheer Achmea",
+    logos: ["centraal-beheer", "achmea"],
     summary:
       "Designing and shipping clear, accessible interfaces for the digital insurance products of one of the Netherlands' largest insurers.",
     toolsLabel: "UX Design / UX Research / Figma",
@@ -61,6 +63,7 @@ export const work = [
     meta: "Apeldoorn, NL · Hybrid · 7 mo",
     role: "UI/UX Design Intern",
     org: "Centraal Beheer Achmea",
+    logos: ["centraal-beheer", "achmea"],
     summary:
       "Extensive research on the process/funnel of insuring a car. And also saying yes to everything Centraal Beheer had to offer.",
     toolsLabel: "UX Design / UX Research / Figma",
@@ -72,6 +75,7 @@ export const work = [
     meta: "Utrecht, NL · Hybrid",
     role: "Front-end Developer / UX Designer",
     org: "DevDroplets | FyndR",
+    logos: ["devdroplets"],
     summary:
       "An educational database where students and teachers can upload files, webpages or presentations.",
     toolsLabel: "UX Design / Vue / SCSS / Figma / Git(labs)",
@@ -83,6 +87,7 @@ export const work = [
     meta: "Utrecht, NL · On-site",
     role: "Front-end Developer / UX Designer",
     org: "DevDroplets | Learning Analytics (LeAn)",
+    logos: ["devdroplets"],
     summary:
       "A learning-analytics platform where students could track their educational progress — teacher feedback, reviews done and given, and worked hours — all on one convenient page.",
     toolsLabel: "UX Design / Vue / SCSS / Figma / Git(labs)",

@@ -1,6 +1,7 @@
 <script>
   import { link } from 'svelte-spa-router';
   import { reveal } from '../reveal.js';
+  import CompanyLogos from './CompanyLogos.svelte';
 
   let { entry } = $props();
 </script>
@@ -10,6 +11,11 @@
     <div class="period">{entry.period}</div>
     <div class="type">{entry.type}</div>
     <div class="meta">{entry.meta}</div>
+    {#if entry.logos}
+      <div class="logo">
+        <CompanyLogos ids={entry.logos} height={30} />
+      </div>
+    {/if}
   </div>
   <div class="content-col">
     <div class="role">{entry.role}</div>
@@ -92,6 +98,11 @@
     line-height: 1.6;
   }
 
+  .logo {
+    margin-top: 22px;
+    color: var(--text-faint);
+  }
+
   .role {
     font-size: clamp(1.35rem, 2.4vw, 2.1rem);
     font-weight: 500;
@@ -158,6 +169,11 @@
     .meta {
       flex-basis: 100%;
       margin-top: 0;
+    }
+
+    .logo {
+      flex-basis: 100%;
+      margin-top: 8px;
     }
   }
 </style>
