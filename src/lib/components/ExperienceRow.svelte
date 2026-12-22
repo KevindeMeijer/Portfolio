@@ -123,4 +123,41 @@
     letter-spacing: 0.06em;
     color: var(--text-faintest);
   }
+
+  /* Narrow screens: the meta column becomes a header strip above the content,
+     with the arrow beside it, so the role and summary get the full width. */
+  @media (max-width: 640px) {
+    .row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      row-gap: 22px;
+    }
+
+    .meta-col {
+      grid-column: 1;
+      grid-row: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 12px;
+    }
+
+    .arrow {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .content-col {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
+    .type {
+      margin-top: 0;
+    }
+
+    .meta {
+      flex-basis: 100%;
+      margin-top: 0;
+    }
+  }
 </style>
