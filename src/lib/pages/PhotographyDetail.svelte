@@ -4,6 +4,7 @@
   import { photos } from '../data.js';
   import Header from '../components/Header.svelte';
   import Footer from '../components/Footer.svelte';
+  import CompanyLogos from '../components/CompanyLogos.svelte';
 
   let { params = {} } = $props();
 
@@ -19,6 +20,12 @@
 <main class="focus">
   <div class="wrap">
     <a class="back" href="#/" use:backHome>← Back to portfolio</a>
+
+    {#if photo?.logos}
+      <div class="logo">
+        <CompanyLogos ids={photo.logos} height={52} />
+      </div>
+    {/if}
 
     <div class="eyebrow"><span class="chip" style="background:{accent};"></span>Photo series</div>
     <h1>{title}</h1>
@@ -65,6 +72,11 @@
   .back:hover {
     background-size: 100% 100%;
     color: var(--page);
+  }
+
+  .logo {
+    margin-bottom: clamp(28px, 5vh, 48px);
+    color: var(--text);
   }
 
   .eyebrow {

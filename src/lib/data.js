@@ -133,6 +133,7 @@ export const tools = [
 ];
 
 // `href` opens the full series; `src` is the cover image (empty = placeholder).
+// `logos` show on the series page only; keys from CompanyLogos.svelte, optional.
 export const photos = [
   {
     cap: "Nederlands Vestingmuseum",
@@ -144,12 +145,14 @@ export const photos = [
     cap: "Studievereniging Indicium",
     color: "var(--blue)",
     href: "/photography/indicium",
+    logos: ["indicium"],
     src: "",
   },
   {
     cap: "Photojournalism minor",
     color: "var(--yellow)",
     href: "/photography/photojournalism",
+    logos: ["hu"],
     src: "",
   },
 ];

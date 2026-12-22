@@ -2,10 +2,13 @@
   import centraalBeheer from '../logos/centraal-beheer.svg';
   import achmea from '../logos/achmea.svg';
   import devdroplets from '../logos/devdroplets.png';
+  import hu from '../logos/hu.svg';
+  import indicium from '../logos/indicium.svg';
 
   // Logos are drawn as a mask filled with currentColor, so they take the
   // surrounding text colour in both themes. Inside a link they fade to their
   // brand colour on hover or keyboard focus: `color`, or `dark` in dark mode.
+  // Logos without a `color` keep the text colour there.
   // `ratio` is width / height of the file; `scale` evens out the optical size
   // between a stacked mark and a wide wordmark shown side by side.
   const logos = {
@@ -25,6 +28,8 @@
       color: '#464ab5',
       dark: '#8f90f0',
     },
+    indicium: { src: indicium, ratio: 152 / 122, scale: 1.25 },
+    hu: { src: hu, ratio: 180 / 44, scale: 0.8 },
   };
 </script>
 
@@ -40,7 +45,7 @@
       {#if i > 0}<span class="divider"></span>{/if}
       <span
         class="logo"
-        style:--src="url({logo.src})"
+        style:--src={`url("${logo.src}")`}
         style:--brand-light={logo.color}
         style:--brand-dark={logo.dark ?? logo.color}
         style:height="calc(var(--h) * {logo.scale})"
@@ -59,7 +64,7 @@
   }
 
   .logo {
-    --brand: var(--brand-light);
+    --brand: var(--brand-light, currentColor);
     display: block;
     flex: 0 0 auto;
     background-color: currentColor;
@@ -69,7 +74,7 @@
   }
 
   :global(:root[data-theme='dark']) .logo {
-    --brand: var(--brand-dark);
+    --brand: var(--brand-dark, currentColor);
   }
 
   :global(a:focus-visible) .logo {
