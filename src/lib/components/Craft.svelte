@@ -30,7 +30,7 @@
     </div>
 
     <div class="tools-row" use:reveal={{ delay: 60 }}>
-      <div class="tools-label">Tools</div>
+      <div class="tools-label">Tools and skills</div>
       <div class="chips">
         {#each tools as tool, i}
           {@const color = chipColors[i % chipColors.length]}

@@ -31,9 +31,9 @@ export const facts = [
       { k: "Behind what camera?", v: "Sony A7RV 📷" },
       { k: "Photographing for", v: "Vestingmuseum 🏰" },
       { k: "Currently listening to", v: "Sombr - 12 to 12 💿" },
-      { k: "Best Taskmaster task", v: "Series 12 Grand finale" },
+      { k: "Best Taskmaster task", v: "Series 12 Grand finale 🦆" },
       { k: "Recently into", v: "Making my own pizza's 🍕" },
-      { k: "Learning", v: "Openings ♟️" },
+      { k: "Learning", v: "Chess openings ♟️" },
     ],
     bg: "var(--red)",
     fg: "#FFFFFF",
@@ -54,7 +54,7 @@ export const work = [
     logos: ["centraal-beheer", "achmea"],
     summary:
       "Designing and shipping clear, accessible interfaces for the digital insurance products of one of the Netherlands' largest insurers.",
-    toolsLabel: "UX Design / UX Research / Figma",
+    toolsLabel: "UX Design / UX Research / Figma / Design systems / Azure",
   },
   {
     href: "/work/centraal-beheer",
@@ -66,7 +66,7 @@ export const work = [
     logos: ["centraal-beheer", "achmea"],
     summary:
       "Extensive research on the process/funnel of insuring a car. And also saying yes to everything Centraal Beheer had to offer.",
-    toolsLabel: "UX Design / UX Research / Figma",
+    toolsLabel: "UX Design / UX Research / Figma / Design systems / Azure",
   },
   {
     href: "/work/devdroplets-fyndr",
@@ -123,12 +123,13 @@ export const tools = [
   "Adobe InDesign",
   "Adobe Lightroom",
   "Adobe Photoshop",
-  "Adobe XD",
+  "Design reviews",
+  "Design systems",
+  "Research",
+  "WCAG 2.X",
   "HTML & CSS",
   "SCSS & SASS",
   "Code reviews",
-  "Design reviews",
-  "WCAG 2.X",
 ];
 
 // `href` opens the full series; `src` is the cover image (empty = placeholder).
